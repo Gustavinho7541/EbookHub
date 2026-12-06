@@ -18,6 +18,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: EbookHub/ebookhub
     steps:
       - name: Baixar o código
         uses: actions/checkout@v5
@@ -27,6 +30,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: EbookHub/ebookhub/package-lock.json
 
       - name: Instalar dependências
         run: npm ci
@@ -34,10 +38,10 @@ jobs:
       - name: Gerar versão de produção
         run: npm run build
 
-      - name: Preparar arquivos do GitHub Pages
-        uses: actions/upload-pages-artifact@v5
+      - name: Publicar arquivos
+        uses: actions/upload-pages-artifact@v4
         with:
-          path: dist
+          path: EbookHub/ebookhub/dist
 
   deploy:
     environment:
@@ -48,4 +52,4 @@ jobs:
     steps:
       - name: Publicar no GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@v4
